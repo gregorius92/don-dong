@@ -23,7 +23,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        if (config('app.env') === 'production') {
+        if (
+            config('app.env') === 'production' ||
+            request()->isSecure() ||
+            request()->header('X-Forwarded-Proto') === 'https'
+        ) {
             \Illuminate\Support\Facades\URL::forceScheme('https');
         }
     }

@@ -15,6 +15,17 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [LandingController::class, 'index'])->name('home');
+Route::get('/storage/{path}', function (string $path) {
+    $baseDir = realpath(storage_path('app/public'));
+    $clean = ltrim(str_replace(['..', '\\'], ['', '/'], $path), '/');
+    $fullPath = $baseDir ? realpath($baseDir . DIRECTORY_SEPARATOR . $clean) : false;
+
+    if (!$baseDir || !$fullPath || !str_starts_with($fullPath, $baseDir . DIRECTORY_SEPARATOR) || !is_file($fullPath)) {
+        abort(404);
+    }
+
+    return response()->file($fullPath);
+})->where('path', '.*');
 Route::view('/dondong-preview', 'dondong.home')->name('dondong.preview');
 Route::get('/katalog', [\App\Http\Controllers\ProductCatalogController::class, 'index'])->name('products.catalog');
 Route::get('/toko', [\App\Http\Controllers\StoreLocatorController::class, 'index'])->name('stores.index');

@@ -28,6 +28,12 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     // Landing Page CMS
     Route::get('/landing-page', [\App\Http\Controllers\Admin\LandingPageController::class, 'index'])->name('landing-page.index');
     Route::post('/landing-page', [\App\Http\Controllers\Admin\LandingPageController::class, 'update'])->name('landing-page.update');
+    Route::get('/landing-page/preview', [\App\Http\Controllers\Admin\LandingPageController::class, 'preview'])->name('landing-page.preview');
+    Route::post('/landing-page/publish', [\App\Http\Controllers\Admin\LandingPageController::class, 'publish'])->name('landing-page.publish');
+    Route::post('/landing-page/discard-draft', [\App\Http\Controllers\Admin\LandingPageController::class, 'discardDraft'])->name('landing-page.discard');
+    Route::post('/landing-page/banners', [\App\Http\Controllers\Admin\LandingPageController::class, 'storeBanner'])->name('landing-page.banners.store');
+    Route::post('/landing-page/banners/{banner}', [\App\Http\Controllers\Admin\LandingPageController::class, 'updateBanner'])->name('landing-page.banners.update');
+    Route::delete('/landing-page/banners/{banner}', [\App\Http\Controllers\Admin\LandingPageController::class, 'destroyBanner'])->name('landing-page.banners.destroy');
     
     // Product CMS
     Route::get('/products', [\App\Http\Controllers\Admin\ProductController::class, 'index'])->name('products.index');
@@ -54,6 +60,11 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::get('/testimonials', [\App\Http\Controllers\Admin\TestimonialController::class, 'index'])->name('testimonials.index');
     Route::post('/testimonials/{testimonial}/toggle', [\App\Http\Controllers\Admin\TestimonialController::class, 'toggleVisibility'])->name('testimonials.toggle');
     Route::delete('/testimonials/{testimonial}', [\App\Http\Controllers\Admin\TestimonialController::class, 'destroy'])->name('testimonials.destroy');
+
+    // Deployment & Migration Tools (Shared Hosting / InfinityFree)
+    Route::get('/deploy', [\App\Http\Controllers\Admin\DeployController::class, 'index'])->name('deploy.index');
+    Route::post('/deploy/migrate', [\App\Http\Controllers\Admin\DeployController::class, 'migrate'])->middleware('throttle:5,1')->name('deploy.migrate');
+    Route::post('/deploy/clear-cache', [\App\Http\Controllers\Admin\DeployController::class, 'clearCache'])->middleware('throttle:5,1')->name('deploy.clear-cache');
 });
 
 require __DIR__.'/auth.php';

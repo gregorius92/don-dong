@@ -27,6 +27,11 @@ class LandingPageContent extends Model
         'ingredients_content',
         'ingredients_content_en',
         'ingredients_image',
+        'draft_payload',
+    ];
+
+    protected $casts = [
+        'draft_payload' => 'array',
     ];
 
     public function translate($field)

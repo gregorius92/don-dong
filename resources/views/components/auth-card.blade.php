@@ -1,7 +1,7 @@
 <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-[#fcfcfa] px-4">
     <div class="mb-2">
         <a href="{{ route('home') }}" class="inline-flex items-center">
-            <img src="{{ asset('dondong/assets/logo_hero_dong.svg') }}" alt="Don Dong" class="h-14 w-auto object-contain">
+            <img src="{{ asset('dondong/assets/logo_dong_new.png') }}" alt="Don Dong" class="h-14 w-auto object-contain">
         </a>
     </div>
 

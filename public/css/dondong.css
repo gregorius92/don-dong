@@ -182,3 +182,366 @@
     .banner-layout h1 + p { font-size: 16px }
     .banner-pack { width: min(90%, 410px); justify-self: center }
 }
+
+/* Highlight Strip */
+.dd-highlights {
+    background: var(--pale);
+    border-top: 1px solid #e5da85;
+    border-bottom: 1px solid var(--line);
+    padding-block: 16px;
+}
+.dd-highlights-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 28px;
+}
+.dd-highlight-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green-dark);
+}
+.dd-highlight-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--green);
+    flex-shrink: 0;
+}
+
+/* Section Eyebrow */
+.dd-eyebrow {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #377848;
+}
+
+/* Benefits Grid */
+.dd-benefits {
+    background: #fcfcfa;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+.dd-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.dd-feature-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.dd-feature-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--green);
+    box-shadow: 0 12px 28px rgba(22, 61, 39, 0.07);
+}
+.dd-feature-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: var(--yellow);
+    border: 1px solid #e5da85;
+    color: var(--green-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.dd-feature-card h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--green-dark);
+    line-height: 1.25;
+}
+.dd-feature-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--green-muted);
+}
+
+/* Serving Ritual Grid */
+.dd-ritual {
+    background: #ffffff;
+    border-top: 1px solid var(--line);
+}
+.dd-ritual-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+.dd-ritual-card {
+    background: #f5f6ee;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+.dd-ritual-card:hover {
+    border-color: var(--green);
+    background: var(--pale);
+}
+.dd-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 4px 10px;
+    border-radius: 5px;
+    background: var(--green);
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+.dd-ritual-card h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--green-dark);
+}
+.dd-ritual-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--green-muted);
+}
+
+/* Closing CTA Band */
+.dd-cta-band {
+    padding-block: 56px;
+    background: #ffffff;
+}
+.dd-cta-card {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+    background: var(--yellow);
+    border: 1px solid #e5da85;
+    border-radius: 16px;
+    padding: clamp(28px, 4vw, 52px);
+    overflow: hidden;
+}
+.dd-cta-copy h2 {
+    margin-bottom: 14px;
+}
+.dd-cta-copy > p:not(.dd-eyebrow) {
+    margin: 0 0 24px;
+    max-width: 46ch;
+    font-size: 16px;
+    color: #314d37;
+    line-height: 1.65;
+}
+.dd-cta-media {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.dd-cta-media img {
+    width: min(100%, 300px);
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 24px rgba(22, 61, 39, 0.16));
+}
+
+@media (max-width: 1024px) {
+    .dd-feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .dd-ritual-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 768px) {
+    .dd-highlights-inner {
+        justify-content: flex-start;
+        gap: 10px 20px;
+    }
+    .dd-feature-grid,
+    .dd-ritual-grid,
+    .dd-cta-card {
+        grid-template-columns: 1fr;
+    }
+    .dd-cta-media img {
+        width: min(100%, 220px);
+    }
+}
+
+/* Professional Corporate Footer */
+.dd-footer {
+    background: var(--green-dark);
+    color: #e6efe8;
+    border-top: 4px solid var(--yellow);
+    padding: 56px 0 0;
+}
+.dd-footer-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr 1fr 1.15fr;
+    gap: 40px;
+    padding-bottom: 44px;
+}
+.dd-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--pale);
+    border: 1px solid #e5da85;
+}
+.dd-footer-logo img {
+    width: 126px;
+    height: auto;
+    object-fit: contain;
+}
+.dd-footer-desc {
+    margin: 16px 0 18px;
+    max-width: 36ch;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #c5d6ca;
+}
+.dd-footer-desc strong {
+    color: #ffffff;
+}
+.dd-footer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.dd-footer-badges span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(255, 242, 147, 0.14);
+    border: 1px solid rgba(255, 242, 147, 0.35);
+    color: var(--yellow);
+}
+.dd-footer-col h3 {
+    margin: 0 0 16px;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--yellow);
+}
+.dd-footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.dd-footer-col ul a {
+    font-size: 14px;
+    color: #d6e4da;
+    transition: color 0.18s ease, padding-left 0.18s ease;
+}
+.dd-footer-col ul a:hover {
+    color: var(--yellow);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.dd-footer-company {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+}
+.dd-footer-wa {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 8px 14px;
+    border-radius: 5px;
+    background: var(--yellow);
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 800;
+    transition: background 0.18s ease;
+}
+.dd-footer-wa:hover {
+    background: #ffffff;
+}
+.dd-footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+}
+.dd-social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.dd-social-pill:hover {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--green-dark);
+}
+.dd-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 13px;
+    color: #b7c9bc;
+}
+.dd-back-top {
+    font-weight: 700;
+    color: var(--yellow);
+}
+.dd-back-top:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 1024px) {
+    .dd-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+    }
+}
+@media (max-width: 640px) {
+    .dd-footer {
+        padding-top: 42px;
+    }
+    .dd-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-bottom: 32px;
+    }
+}

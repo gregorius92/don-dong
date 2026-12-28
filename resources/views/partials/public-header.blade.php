@@ -1,7 +1,7 @@
 <header class="header">
   <div class="navwrap">
     <a class="brand" href="{{ $base }}#home" aria-label="Don Dong — Beranda">
-      <img src="{{ asset('dondong/assets/logo_hero_dong.svg') }}" alt="Don Dong" width="900" height="460">
+      <img src="{{ asset('dondong/assets/logo_dong_new.png') }}" alt="Don Dong" width="1027" height="520">
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu navigasi">
       <span></span><span></span><span></span>

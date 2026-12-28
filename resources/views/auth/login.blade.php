@@ -4,7 +4,7 @@
         <header class="bg-white border-b border-[#e6e7df]">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group" aria-label="Don Dong — Beranda">
-                    <img src="{{ asset('dondong/assets/logo_hero_dong.svg') }}" alt="Don Dong" class="h-12 w-auto object-contain">
+                    <img src="{{ asset('dondong/assets/logo_dong_new.png') }}" alt="Don Dong" class="h-12 w-auto object-contain">
                 </a>
                 <a href="{{ route('home') }}"
                    class="inline-flex items-center gap-2 px-4 py-2 rounded-[5px] border border-[#dce1d5] bg-[#f5f6ee] hover:bg-[#fff293] text-[#163d27] text-sm font-bold transition">

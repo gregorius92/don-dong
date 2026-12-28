@@ -9,8 +9,8 @@
     <title>{{ config('app.name', 'Don Dong') }} — Admin CMS</title>
 
     <!-- Favicon (Matches Landing Page) -->
-    <link rel="icon" type="image/svg+xml" href="{{ asset('dondong/assets/logo_dondong_official_asli.svg') }}">
-    <link rel="shortcut icon" href="{{ asset('dondong/assets/logo_dondong_official_asli.svg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('dondong/assets/logo_dong_new.png') }}">
+    <link rel="shortcut icon" href="{{ asset('dondong/assets/logo_dong_new.png') }}">
 
     <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -183,7 +183,7 @@
         <footer class="py-5 px-4 sm:px-8 border-t border-[#e1e5d9] text-xs text-[#546452] bg-[#f0f2e8]">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
-                    <img src="{{ asset('dondong/assets/logo_hero_dong.svg') }}" alt="Don Dong" class="h-6 w-auto object-contain">
+                    <img src="{{ asset('dondong/assets/logo_dong_new.png') }}" alt="Don Dong" class="h-6 w-auto object-contain">
                     <span class="font-bold text-[#163d27]">Admin CMS</span>
                 </div>
                 <span>&copy; {{ date('Y') }} Don Dong Indonesia. All rights reserved.</span>

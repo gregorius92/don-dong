@@ -9,8 +9,8 @@
     <title>Login Admin — Don Dong</title>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="{{ asset('dondong/assets/logo_dondong_official_asli.svg') }}">
-    <link rel="shortcut icon" href="{{ asset('dondong/assets/logo_dondong_official_asli.svg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('dondong/assets/logo_dong_new.png') }}">
+    <link rel="shortcut icon" href="{{ asset('dondong/assets/logo_dong_new.png') }}">
 
     <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

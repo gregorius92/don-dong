@@ -7,7 +7,7 @@
             <div class="flex items-center gap-6 lg:gap-8">
                 <!-- Brand Emblem (Matches Landing Page Header) -->
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 group shrink-0">
-                    <img src="{{ asset('dondong/assets/logo_hero_dong.svg') }}" alt="Don Dong" class="h-11 w-auto object-contain">
+                    <img src="{{ asset('dondong/assets/logo_dong_new.png') }}" alt="Don Dong" class="h-11 w-auto object-contain">
                     <span class="px-2 py-0.5 rounded-[4px] bg-[#fff293] border border-[#e5da85] text-[10px] font-extrabold uppercase tracking-widest text-[#163d27]">
                         CMS
                     </span>
@@ -111,6 +111,9 @@
                         </a>
                         <a href="{{ route('stores.index') }}" target="_blank" class="flex items-center gap-2 px-4 py-2 text-xs font-bold text-[#2f4838] hover:bg-[#f5f6ee] hover:text-[#164b2d]">
                             <span>📍</span> Buka Store Locator
+                        </a>
+                        <a href="{{ route('admin.deploy.index') }}" class="flex items-center gap-2 px-4 py-2 text-xs font-bold text-[#2f4838] hover:bg-[#f5f6ee] hover:text-[#164b2d]">
+                            <span>🚀</span> Deployment &amp; Migrasi
                         </a>
 
                         <div class="border-t border-[#dce1d5] pt-1">

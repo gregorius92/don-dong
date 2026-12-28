@@ -17,3 +17,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+Route::post('/deploy/migrate', [\App\Http\Controllers\Admin\DeployController::class, 'webhookMigrate'])
+    ->middleware('throttle:5,1')
+    ->name('api.deploy.migrate');

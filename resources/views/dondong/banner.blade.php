@@ -8,45 +8,20 @@
 
     $slides = [];
 
-    if (!empty($content->hero_image)) {
+    if (isset($banners) && $banners->isNotEmpty()) {
+        foreach ($banners as $banner) {
+            $slides[] = [
+                'image' => $banner->image_url,
+                'alt' => $banner->alt_text ?: $title,
+                'href' => $banner->link_url ?: '#produk',
+            ];
+        }
+    } elseif (!empty($content->hero_image)) {
         $slides[] = [
             'image' => asset('storage/' . $content->hero_image),
             'alt' => $title,
             'href' => $target,
-            'bg' => '#f6ec9e',
         ];
-    }
-
-    $defaultBanners = [
-        [
-            'path' => 'images/banners/banner-hero-segerin.jpg',
-            'alt' => $en ? 'After a spicy meal? Refresh with Don Dong! Kedondong & Yogurt' : 'Habis makan pedas? Segerin, Dong! Kedondong & Yogurt',
-            'href' => '#produk',
-            'bg' => 'linear-gradient(90deg, #f5eb9e 0%, #f5eb9e 50%, #f6eec6 100%)',
-        ],
-        [
-            'path' => 'images/banners/banner-lineup-varian.jpg',
-            'alt' => $en ? 'Choose your favourite Don Dong — Sachet, Pouch, and Ready-to-Drink Bottle' : 'Pilih Dong Favoritmu — Sachet Praktis, Kemasan Keluarga, Botol Siap Minum',
-            'href' => '#produk',
-            'bg' => 'linear-gradient(90deg, #e7dfd0 0%, #e7dfd0 50%, #ece6d9 100%)',
-        ],
-        [
-            'path' => 'images/banners/banner-promo-pedas.jpg',
-            'alt' => $en ? 'Distinctive sweet and tangy kedondong taste — Available at official stores' : 'Asam Manis Khas Kedondong — Nikmat Disajikan Dingin, Tersedia di Toko Resmi',
-            'href' => '#beli',
-            'bg' => 'linear-gradient(90deg, #fdf3a7 0%, #fdf3a7 45%, #5b7838 100%)',
-        ],
-    ];
-
-    foreach ($defaultBanners as $banner) {
-        if (file_exists(public_path($banner['path']))) {
-            $slides[] = [
-                'image' => asset($banner['path']),
-                'alt' => $banner['alt'],
-                'href' => $banner['href'],
-                'bg' => $banner['bg'],
-            ];
-        }
     }
 @endphp
 
@@ -56,7 +31,7 @@
             <div class="dd-carousel-viewport" role="region" aria-roledescription="carousel" aria-label="{{ $en ? 'Product Promotions' : 'Promo Produk Don Dong' }}">
                 <div class="dd-carousel-track" data-carousel-track>
                     @foreach($slides as $index => $slide)
-                        <div class="dd-carousel-slide" data-carousel-slide aria-hidden="{{ $index === 0 ? 'false' : 'true' }}" style="background: {{ $slide['bg'] }};">
+                        <div class="dd-carousel-slide" data-carousel-slide aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
                             <a href="{{ $slide['href'] }}" class="dd-carousel-link">
                                 <img src="{{ $slide['image'] }}"
                                      alt="{{ $slide['alt'] }}"

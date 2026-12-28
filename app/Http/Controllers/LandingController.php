@@ -42,15 +42,24 @@ class LandingController extends Controller
             $settings = Cache::remember('landing_settings', 3600, function () {
                 return \App\Models\GlobalSetting::pluck('value', 'key');
             });
+
+            $banners = Cache::remember('landing_banners', 3600, function () {
+                return \App\Models\Banner::where('is_active', true)
+                    ->where('is_published', true)
+                    ->orderBy('sort_order')
+                    ->orderBy('id')
+                    ->get();
+            });
         } catch (\Throwable $e) {
             // Graceful fallback in case of remote DB timeout or network issue
             $content = new \App\Models\LandingPageContent();
             $products = collect();
             $testimonials = collect();
             $settings = collect();
+            $banners = collect();
         }
 
-        return view('landing', compact('content', 'products', 'testimonials', 'settings'));
+        return view('landing', compact('content', 'products', 'testimonials', 'settings', 'banners'));
     }
 }
 

@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Symfony\Component\Console\Output\BufferedOutput;
 
 class DeployController extends Controller
 {
@@ -13,11 +15,21 @@ class DeployController extends Controller
     {
         $statusOutput = '';
         try {
-            Artisan::call('migrate:status');
-            $statusOutput = trim(Artisan::output());
+            $migrator = app('migrator');
+            $files = $migrator->getMigrationFiles(database_path('migrations'));
+            $ran = $migrator->getRepository()->repositoryExists()
+                ? $migrator->getRepository()->getRan()
+                : [];
+
+            $lines = [];
+            foreach (array_keys($files) as $name) {
+                $status = in_array($name, $ran, true) ? '[Ran]' : '[Pending]';
+                $lines[] = sprintf('%-65s %s', $name, $status);
+            }
+            $statusOutput = implode(PHP_EOL, $lines) ?: 'Tidak ada file migrasi.';
         } catch (\Throwable $e) {
             Log::error('Failed to read migration status', ['error' => $e->getMessage()]);
-            $statusOutput = 'Tidak dapat membaca status migrasi.';
+            $statusOutput = 'Tidak dapat membaca status migrasi: ' . $e->getMessage();
         }
 
         return view('admin.deploy', compact('statusOutput'));
@@ -26,36 +38,28 @@ class DeployController extends Controller
     public function migrate(Request $request)
     {
         try {
-            Artisan::call('migrate', ['--force' => true]);
-            $output = trim(Artisan::output());
-
-            try {
-                Artisan::call('storage:link');
-            } catch (\Throwable $e) {
-                // Shared hosting may disable symlink()
-            }
-
-            Artisan::call('optimize:clear');
+            $output = $this->runMigrationsSafely();
+            $this->clearFilesSafely();
 
             return back()
                 ->with('success', 'Migrasi database berhasil dijalankan dan cache dibersihkan.')
-                ->with('artisan_output', $output ?: 'Nothing to migrate.');
+                ->with('artisan_output', $output);
         } catch (\Throwable $e) {
             Log::error('Admin migration failed', ['error' => $e->getMessage()]);
-            return back()->withErrors(['deploy' => 'Migrasi gagal dijalankan. Periksa log aplikasi atau koneksi database.']);
+            return back()->withErrors(['deploy' => 'Migrasi gagal dijalankan: ' . $e->getMessage()]);
         }
     }
 
     public function clearCache(Request $request)
     {
         try {
-            Artisan::call('optimize:clear');
+            $cleared = $this->clearFilesSafely();
             return back()
-                ->with('success', 'Seluruh cache aplikasi (config, route, view, cache) berhasil dibersihkan.')
-                ->with('artisan_output', trim(Artisan::output()));
+                ->with('success', 'Seluruh cache aplikasi berhasil dibersihkan.')
+                ->with('artisan_output', $cleared);
         } catch (\Throwable $e) {
             Log::error('Admin cache clear failed', ['error' => $e->getMessage()]);
-            return back()->withErrors(['deploy' => 'Gagal membersihkan cache aplikasi.']);
+            return back()->withErrors(['deploy' => 'Gagal membersihkan cache: ' . $e->getMessage()]);
         }
     }
 
@@ -69,17 +73,61 @@ class DeployController extends Controller
         }
 
         try {
-            Artisan::call('migrate', ['--force' => true]);
-            $output = trim(Artisan::output());
-            Artisan::call('optimize:clear');
+            $output = $this->runMigrationsSafely();
+            $this->clearFilesSafely();
 
             return response()->json([
                 'status' => 'ok',
-                'output' => $output ?: 'Nothing to migrate.',
+                'output' => $output,
             ]);
         } catch (\Throwable $e) {
             Log::error('Webhook migration failed', ['error' => $e->getMessage()]);
             return response()->json(['status' => 'error', 'message' => 'Migration failed'], 500);
         }
+    }
+
+    private function runMigrationsSafely(): string
+    {
+        $migrator = app('migrator');
+        if (!$migrator->getRepository()->repositoryExists()) {
+            $migrator->getRepository()->createRepository();
+        }
+
+        $ranBefore = $migrator->getRepository()->getRan();
+        $migrator->run([database_path('migrations')]);
+        $ranAfter = $migrator->getRepository()->getRan();
+
+        $newlyRan = array_values(array_diff($ranAfter, $ranBefore));
+        if (empty($newlyRan)) {
+            return 'Nothing to migrate.';
+        }
+
+        return "Migrated:\n- " . implode("\n- ", $newlyRan);
+    }
+
+    private function clearFilesSafely(): string
+    {
+        $summary = [];
+
+        try {
+            Cache::flush();
+            $summary[] = 'Application cache flushed.';
+        } catch (\Throwable $e) {
+            $summary[] = 'Cache flush skipped: ' . $e->getMessage();
+        }
+
+        $viewFiles = glob(storage_path('framework/views/*.php')) ?: [];
+        foreach ($viewFiles as $file) {
+            @unlink($file);
+        }
+        $summary[] = 'Compiled views cleared (' . count($viewFiles) . ' files).';
+
+        $bootstrapFiles = glob(base_path('bootstrap/cache/*.php')) ?: [];
+        foreach ($bootstrapFiles as $file) {
+            @unlink($file);
+        }
+        $summary[] = 'Bootstrap cache cleared (' . count($bootstrapFiles) . ' files).';
+
+        return implode("\n", $summary);
     }
 }

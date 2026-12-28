@@ -1,0 +1,184 @@
+.product-image.individual[data-focus] img {
+    inset: 0;
+    height: 100%;
+    object-fit: contain;
+    clip-path: none;
+    transform: none;
+}
+.reviews { border-top: 1px solid var(--line) }
+.reviews .section-head { flex-wrap: wrap }
+.review-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 24px }
+.review-grid blockquote { display: flex; flex-direction: column; margin: 0; padding: 24px; border-radius: 20px; background: var(--pale); overflow-wrap: anywhere }
+.review-grid strong { margin-top: auto }
+.stars { color: #965e00; letter-spacing: 3px }
+#review { width: min(92%,480px); border: none; border-radius: 20px; color: var(--green-dark); padding: 26px }
+#review::backdrop { background: #092f2280 }
+#review .close { float: right; font-size: 26px; border: none; background: none }
+#review label { display: block; margin: 16px 0; font-weight: bold }
+#review :is(input,select,textarea) { width: 100%; padding: 10px; font: inherit; font-weight: normal; border: 1px solid #9eafa1; border-radius: 10px }
+
+.scrolling .products { background: linear-gradient(#fff 75%, #f0f5d7) }
+.scrolling .buy { background: linear-gradient(#f0f5d7, white 48%) }
+.scrolling .reviews { border: none }
+.scrolling .faq { background: linear-gradient(white, #f0f2e8); border: none }
+.scrolling :is(.product-photo,.product-select,.taste-img,.taste-copy,.buy .section-head,.channels,.review-grid,.faq-inner) {
+    --depth: 1;
+    --drift: 0;
+    opacity: calc(.5 + var(--depth) * .5);
+    transform: perspective(1100px) translateY(calc(var(--drift) * 40px))
+               rotateX(calc(var(--drift) * 9deg)) scale(calc(.95 + var(--depth) * .05));
+}
+.scrolling .taste-img {
+    transform: perspective(1100px) rotateY(calc(var(--drift) * 22deg))
+               scale(calc(.84 + var(--depth) * .16));
+    border-radius: calc(24px + (1 - var(--depth)) * 150px);
+}
+.scrolling .taste-img img {
+    transition: none;
+    transform: translateY(calc(var(--drift) * -6%)) scale(calc(1.03 + (1 - var(--depth)) * .16));
+}
+.scrolling :is(.channel,blockquote) {
+    translate: 0 calc(var(--drift) * 20px);
+    rotate: y calc(var(--drift) * 15deg);
+}
+.scrolling :is(.channel,blockquote):nth-child(even) {
+    translate: 0 calc(var(--drift) * 54px);
+    rotate: y calc(var(--drift) * -15deg);
+}
+
+.home-banner { background: var(--yellow); overflow: hidden }
+.home-banner > h1 img { width: 100%; height: auto }
+.home-carousel-section { width: 100%; position: relative; background: var(--yellow); }
+.dd-carousel { width: 100%; position: relative; }
+.dd-carousel-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--yellow);
+}
+.dd-carousel-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+.dd-carousel-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    height: clamp(44vw, calc(100dvh - 83px), 56.25vw);
+}
+.dd-carousel-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+.dd-carousel-fg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center 45%;
+}
+.dd-carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    border: 1px solid rgba(22, 75, 45, 0.22);
+    background: rgba(255, 250, 227, 0.9);
+    color: var(--green-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 22px rgba(22, 61, 39, 0.16);
+    backdrop-filter: blur(6px);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.dd-carousel-arrow:hover {
+    background: var(--green);
+    color: #ffffff;
+    transform: translateY(-50%) scale(1.06);
+}
+.dd-carousel-prev { left: clamp(12px, 2.5vw, 28px); }
+.dd-carousel-next { right: clamp(12px, 2.5vw, 28px); }
+.dd-carousel-dots {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(14px, 2.5vw, 24px);
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(255, 250, 227, 0.85);
+    border: 1px solid rgba(22, 75, 45, 0.18);
+    backdrop-filter: blur(6px);
+}
+.dd-carousel-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 999px;
+    border: 0;
+    background: rgba(22, 75, 45, 0.28);
+    transition: width 0.25s ease, background 0.25s ease;
+}
+.dd-carousel-dot.is-active {
+    width: 28px;
+    background: var(--green);
+}
+@media(max-width: 768px) {
+    .dd-carousel-slide {
+        height: 56.25vw;
+    }
+}
+@media(max-width: 640px) {
+    .dd-carousel-arrow {
+        width: 34px;
+        height: 34px;
+    }
+    .dd-carousel-arrow svg {
+        width: 16px;
+        height: 16px;
+    }
+    .dd-carousel-dots {
+        bottom: 10px;
+        padding: 5px 10px;
+        gap: 6px;
+    }
+    .dd-carousel-dot {
+        width: 8px;
+        height: 8px;
+    }
+    .dd-carousel-dot.is-active {
+        width: 20px;
+    }
+}
+.banner-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+    align-items: center;
+    padding-block: clamp(38px, 6vw, 88px);
+    overflow-wrap: anywhere;
+}
+.banner-layout h1 { font-size: clamp(42px, 5vw, 74px); letter-spacing: -.05em; line-height: 1.04 }
+.banner-layout h1 + p { max-width: 46ch; margin: 20px 0 26px; font-size: 18px }
+.banner-pack { position: relative; aspect-ratio: 1.18; filter: drop-shadow(6px 14px 12px #214a2926) }
+.banner-pack::before { content: ""; position: absolute; inset: -4% 4%; background: #fff8c7; border-radius: 50% }
+.banner-pack img { position: absolute; width: 118%; top: 50%; left: 50%; translate: -49% -65% }
+@media(max-width: 830px) {
+    .banner-layout { grid-template-columns: 1fr; gap: 36px }
+    .banner-layout h1 { font-size: clamp(36px, 8vw, 54px) }
+    .banner-layout h1 + p { font-size: 16px }
+    .banner-pack { width: min(90%, 410px); justify-self: center }
+}

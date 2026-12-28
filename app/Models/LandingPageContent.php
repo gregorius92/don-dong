@@ -16,6 +16,7 @@ class LandingPageContent extends Model
         'hero_subtitle_en',
         'hero_cta_text',
         'hero_cta_text_en',
+        'hero_cta_link',
         'hero_image',
         'benefits_title',
         'benefits_title_en',

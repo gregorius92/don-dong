@@ -1,0 +1,21 @@
+.packshot {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1.07;
+    border-radius: 18px;
+    background: #f6f8ed;
+}
+/* The original poster contains the full product range below its headline. */
+.packshot img {
+    position: absolute;
+    width: 112%;
+    max-width: none;
+    top: -58%;
+    left: -6%;
+}
+.packshot.uploaded img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

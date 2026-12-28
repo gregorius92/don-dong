@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [LandingController::class, 'index'])->name('home');
+Route::view('/dondong-preview', 'dondong.home')->name('dondong.preview');
 Route::get('/katalog', [\App\Http\Controllers\ProductCatalogController::class, 'index'])->name('products.catalog');
 Route::get('/toko', [\App\Http\Controllers\StoreLocatorController::class, 'index'])->name('stores.index');
 Route::get('/stores', [\App\Http\Controllers\StoreLocatorController::class, 'index']);

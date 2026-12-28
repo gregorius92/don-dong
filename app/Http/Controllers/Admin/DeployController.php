@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Symfony\Component\Console\Output\BufferedOutput;
 
 class DeployController extends Controller
 {
@@ -61,6 +63,19 @@ class DeployController extends Controller
         }
     }
 
+    public function optimize(Request $request)
+    {
+        try {
+            $output = $this->optimizeSafely();
+            return back()
+                ->with('success', 'Website berhasil di-optimize (cache config, route, dan view aktif).')
+                ->with('artisan_output', $output);
+        } catch (\Throwable $e) {
+            Log::error('Admin optimize failed', ['error' => $e->getMessage()]);
+            return back()->withErrors(['deploy' => 'Gagal melakukan optimize: ' . $e->getMessage()]);
+        }
+    }
+
     public function webhookMigrate(Request $request)
     {
         $expected = (string) config('services.deploy.token');
@@ -72,11 +87,12 @@ class DeployController extends Controller
 
         try {
             $output = $this->runMigrationsSafely();
-            $this->clearFilesSafely();
+            $clearInfo = $this->clearFilesSafely();
+            $optInfo = $this->optimizeSafely();
 
             return response()->json([
                 'status' => 'ok',
-                'output' => $output,
+                'output' => $output . "\n" . $clearInfo . "\n" . $optInfo,
             ]);
         } catch (\Throwable $e) {
             Log::error('Webhook migration failed', ['error' => $e->getMessage()]);
@@ -129,6 +145,24 @@ class DeployController extends Controller
             }
         }
         $summary[] = 'Bootstrap cache cleared (' . $clearedBootstrap . ' files).';
+
+        return implode("\n", $summary);
+    }
+
+    private function optimizeSafely(): string
+    {
+        $summary = [];
+        $commands = ['config:cache', 'route:cache', 'view:cache'];
+
+        foreach ($commands as $cmd) {
+            try {
+                $buffer = new BufferedOutput();
+                Artisan::call($cmd, [], $buffer);
+                $summary[] = $cmd . ': OK';
+            } catch (\Throwable $e) {
+                $summary[] = $cmd . ': skipped (' . $e->getMessage() . ')';
+            }
+        }
 
         return implode("\n", $summary);
     }

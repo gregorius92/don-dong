@@ -42,7 +42,7 @@
             @endif
 
             <!-- Action Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <div class="bg-white rounded-xl border border-[#dce1d5] p-6 flex flex-col justify-between gap-4">
                     <div>
                         <h2 class="text-base font-extrabold text-[#163d27]">Jalankan Migrasi Database</h2>
@@ -60,6 +60,21 @@
 
                 <div class="bg-white rounded-xl border border-[#dce1d5] p-6 flex flex-col justify-between gap-4">
                     <div>
+                        <h2 class="text-base font-extrabold text-[#163d27]">Optimize Cache (Percepat)</h2>
+                        <p class="text-xs text-[#435a48] mt-1 leading-relaxed">
+                            Mengaktifkan cache config, route, dan Blade view agar loading website lebih cepat.
+                        </p>
+                    </div>
+                    <form action="{{ route('admin.deploy.optimize') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-[5px] bg-[#fff293] hover:bg-[#f5e46c] border border-[#e5da85] text-[#163d27] text-xs font-extrabold transition">
+                            ⚡ Optimize Website
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-white rounded-xl border border-[#dce1d5] p-6 flex flex-col justify-between gap-4">
+                    <div>
                         <h2 class="text-base font-extrabold text-[#163d27]">Bersihkan Cache Laravel</h2>
                         <p class="text-xs text-[#435a48] mt-1 leading-relaxed">
                             Menghapus cache konfigurasi, route, dan view setelah melakukan upload file baru via FTP.
@@ -67,7 +82,7 @@
                     </div>
                     <form action="{{ route('admin.deploy.clear-cache') }}" method="POST">
                         @csrf
-                        <button type="submit" class="w-full py-2.5 px-4 rounded-[5px] bg-[#fff293] hover:bg-[#f5e46c] border border-[#e5da85] text-[#163d27] text-xs font-extrabold transition">
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-[5px] bg-[#f5f6ee] hover:bg-[#fff293] border border-[#dce1d5] text-[#163d27] text-xs font-bold transition">
                             🧹 Clear All Cache
                         </button>
                     </form>

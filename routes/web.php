@@ -15,17 +15,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [LandingController::class, 'index'])->name('home');
-Route::get('/storage/{path}', function (string $path) {
-    $baseDir = realpath(storage_path('app/public'));
-    $clean = ltrim(str_replace(['..', '\\'], ['', '/'], $path), '/');
-    $fullPath = $baseDir ? realpath($baseDir . DIRECTORY_SEPARATOR . $clean) : false;
-
-    if (!$baseDir || !$fullPath || !str_starts_with($fullPath, $baseDir . DIRECTORY_SEPARATOR) || !is_file($fullPath)) {
-        abort(404);
-    }
-
-    return response()->file($fullPath);
-})->where('path', '.*');
+Route::get('/storage/{path}', [LandingController::class, 'storage'])->where('path', '.*');
 Route::view('/dondong-preview', 'dondong.home')->name('dondong.preview');
 Route::get('/katalog', [\App\Http\Controllers\ProductCatalogController::class, 'index'])->name('products.catalog');
 Route::get('/toko', [\App\Http\Controllers\StoreLocatorController::class, 'index'])->name('stores.index');
@@ -76,6 +66,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::get('/deploy', [\App\Http\Controllers\Admin\DeployController::class, 'index'])->name('deploy.index');
     Route::post('/deploy/migrate', [\App\Http\Controllers\Admin\DeployController::class, 'migrate'])->name('deploy.migrate');
     Route::post('/deploy/clear-cache', [\App\Http\Controllers\Admin\DeployController::class, 'clearCache'])->name('deploy.clear-cache');
+    Route::post('/deploy/optimize', [\App\Http\Controllers\Admin\DeployController::class, 'optimize'])->name('deploy.optimize');
 
     // Log Viewer
     Route::get('/logs', [\App\Http\Controllers\Admin\LogViewerController::class, 'index'])->name('logs.index');

@@ -61,5 +61,18 @@ class LandingController extends Controller
 
         return view('landing', compact('content', 'products', 'testimonials', 'settings', 'banners'));
     }
+
+    public function storage(string $path)
+    {
+        $baseDir = realpath(storage_path('app/public'));
+        $clean = ltrim(str_replace(['..', '\\'], ['', '/'], $path), '/');
+        $fullPath = $baseDir ? realpath($baseDir . DIRECTORY_SEPARATOR . $clean) : false;
+
+        if (!$baseDir || !$fullPath || !str_starts_with($fullPath, $baseDir . DIRECTORY_SEPARATOR) || !is_file($fullPath)) {
+            abort(404);
+        }
+
+        return response()->file($fullPath);
+    }
 }
 

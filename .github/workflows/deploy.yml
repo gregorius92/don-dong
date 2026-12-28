@@ -53,12 +53,18 @@ jobs:
             echo "DEPLOY_TOKEN secret is not set, skipping auto migration."
             exit 0
           fi
-          RESPONSE=$(curl -sS -w "\nHTTP_STATUS:%{http_code}" -X POST "https://dondong.page.gd/api/deploy/migrate" \
+          set +e
+          RESPONSE=$(curl --http1.1 -sS -w "\nHTTP_STATUS:%{http_code}" -X POST "https://dondong.page.gd/api/deploy/migrate" \
             -H "X-Deploy-Token: $DEPLOY_TOKEN" \
             -H "Accept: application/json")
+          CURL_EXIT=$?
+          set -e
+          if [ $CURL_EXIT -ne 0 ]; then
+            echo "::warning::InfinityFree menolak/memutus koneksi curl otomatis (exit $CURL_EXIT). File FTP sudah ter-deploy; silakan klik 'Jalankan Migrate Sekarang' di https://dondong.page.gd/admin/deploy."
+            exit 0
+          fi
           echo "$RESPONSE"
           STATUS=$(echo "$RESPONSE" | tail -n1 | cut -d: -f2)
           if [ "$STATUS" != "200" ]; then
-            echo "Auto migration failed with HTTP $STATUS"
-            exit 1
+            echo "::warning::Auto migration mengembalikan HTTP $STATUS. Silakan cek di https://dondong.page.gd/admin/deploy."
           fi

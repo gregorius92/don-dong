@@ -4,10 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
-use Symfony\Component\Console\Output\BufferedOutput;
 
 class DeployController extends Controller
 {
@@ -122,11 +120,15 @@ class DeployController extends Controller
         }
         $summary[] = 'Compiled views cleared (' . count($viewFiles) . ' files).';
 
-        $bootstrapFiles = glob(base_path('bootstrap/cache/*.php')) ?: [];
-        foreach ($bootstrapFiles as $file) {
-            @unlink($file);
+        $bootstrapTargets = ['config.php', 'routes-v7.php', 'events.php'];
+        $clearedBootstrap = 0;
+        foreach ($bootstrapTargets as $name) {
+            $path = base_path('bootstrap/cache/' . $name);
+            if (is_file($path) && @unlink($path)) {
+                $clearedBootstrap++;
+            }
         }
-        $summary[] = 'Bootstrap cache cleared (' . count($bootstrapFiles) . ' files).';
+        $summary[] = 'Bootstrap cache cleared (' . $clearedBootstrap . ' files).';
 
         return implode("\n", $summary);
     }

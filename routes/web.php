@@ -63,8 +63,8 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
     // Deployment & Migration Tools (Shared Hosting / InfinityFree)
     Route::get('/deploy', [\App\Http\Controllers\Admin\DeployController::class, 'index'])->name('deploy.index');
-    Route::post('/deploy/migrate', [\App\Http\Controllers\Admin\DeployController::class, 'migrate'])->middleware('throttle:5,1')->name('deploy.migrate');
-    Route::post('/deploy/clear-cache', [\App\Http\Controllers\Admin\DeployController::class, 'clearCache'])->middleware('throttle:5,1')->name('deploy.clear-cache');
+    Route::post('/deploy/migrate', [\App\Http\Controllers\Admin\DeployController::class, 'migrate'])->name('deploy.migrate');
+    Route::post('/deploy/clear-cache', [\App\Http\Controllers\Admin\DeployController::class, 'clearCache'])->name('deploy.clear-cache');
 
     // Log Viewer
     Route::get('/logs', [\App\Http\Controllers\Admin\LogViewerController::class, 'index'])->name('logs.index');

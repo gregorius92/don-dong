@@ -8,13 +8,17 @@ return new class extends Migration
 {
     public function up()
     {
-        Schema::table('banners', function (Blueprint $table) {
-            $table->boolean('is_published')->default(true)->after('is_active');
-        });
+        if (!Schema::hasColumn('banners', 'is_published')) {
+            Schema::table('banners', function (Blueprint $table) {
+                $table->boolean('is_published')->default(true)->after('is_active');
+            });
+        }
 
-        Schema::table('landing_page_contents', function (Blueprint $table) {
-            $table->longText('draft_payload')->nullable()->after('ingredients_content_en');
-        });
+        if (!Schema::hasColumn('landing_page_contents', 'draft_payload')) {
+            Schema::table('landing_page_contents', function (Blueprint $table) {
+                $table->longText('draft_payload')->nullable()->after('ingredients_content_en');
+            });
+        }
     }
 
     public function down()

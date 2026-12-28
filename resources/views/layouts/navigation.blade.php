@@ -115,6 +115,9 @@
                         <a href="{{ route('admin.deploy.index') }}" class="flex items-center gap-2 px-4 py-2 text-xs font-bold text-[#2f4838] hover:bg-[#f5f6ee] hover:text-[#164b2d]">
                             <span>🚀</span> Deployment &amp; Migrasi
                         </a>
+                        <a href="{{ route('admin.logs.index') }}" class="flex items-center gap-2 px-4 py-2 text-xs font-bold text-[#2f4838] hover:bg-[#f5f6ee] hover:text-[#164b2d]">
+                            <span>📄</span> Log Aplikasi
+                        </a>
 
                         <div class="border-t border-[#dce1d5] pt-1">
                             <form method="POST" action="{{ route('logout') }}">

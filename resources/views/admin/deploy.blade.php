@@ -9,9 +9,14 @@
                     Jalankan <code class="font-mono">php artisan migrate --force</code> dan bersihkan cache langsung dari browser (untuk shared hosting seperti InfinityFree)
                 </p>
             </div>
-            <a href="{{ route('admin.dashboard') }}" class="px-4 py-2 rounded-[5px] bg-white hover:bg-[#f5f6ee] border border-[#dce1d5] text-[#163d27] text-xs font-bold transition">
-                &larr; Kembali ke Dashboard
-            </a>
+            <div class="flex items-center gap-2">
+                <a href="{{ route('admin.logs.index') }}" class="px-4 py-2 rounded-[5px] bg-[#fff293] hover:bg-[#f5e46c] border border-[#e5da85] text-[#163d27] text-xs font-extrabold transition">
+                    📄 Lihat Log Aplikasi
+                </a>
+                <a href="{{ route('admin.dashboard') }}" class="px-4 py-2 rounded-[5px] bg-white hover:bg-[#f5f6ee] border border-[#dce1d5] text-[#163d27] text-xs font-bold transition">
+                    &larr; Kembali ke Dashboard
+                </a>
+            </div>
         </div>
     </x-slot>
 

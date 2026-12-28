@@ -9,6 +9,10 @@ return new class extends Migration
 {
     public function up()
     {
+        if (Schema::hasTable('banners')) {
+            return;
+        }
+
         Schema::create('banners', function (Blueprint $table) {
             $table->id();
             $table->string('image_path');

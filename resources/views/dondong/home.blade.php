@@ -27,9 +27,9 @@
 <meta name="robots" content="noindex">
 @endif
 <link rel="icon" href="{{ asset('dondong/assets/logo_dong_new.png') }}" type="image/png">
-<link rel="stylesheet" href="{{ asset('dondong/style.css') }}">
+<link rel="stylesheet" href="{{ asset('dondong/style.css') }}?v={{ filemtime(public_path('dondong/style.css')) }}">
 @if($live)
-<link rel="stylesheet" href="{{ asset('css/dondong.css') }}">
+<link rel="stylesheet" href="{{ asset('css/dondong.css') }}?v={{ filemtime(public_path('css/dondong.css')) }}">
 @endif
 </head>
 <body>
@@ -423,9 +423,9 @@
     <a href="#home" class="dd-back-top" data-en="Back to top ↑">Kembali ke atas &uarr;</a>
   </div>
 </footer>
-<script src="{{ asset('dondong/script.js') }}" defer></script>
+<script src="{{ asset('dondong/script.js') }}?v={{ filemtime(public_path('dondong/script.js')) }}" defer></script>
 @if($live)
-<script src="{{ asset('dondong/scroll-story.js') }}" defer></script>
+<script src="{{ asset('dondong/scroll-story.js') }}?v={{ filemtime(public_path('dondong/scroll-story.js')) }}" defer></script>
 @endif
 </body>
 </html>

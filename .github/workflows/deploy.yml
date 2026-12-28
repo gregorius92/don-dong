@@ -44,3 +44,16 @@ jobs:
             tests/**
             phpunit.xml
             README.md
+
+      - name: 🗄️ Run Auto Migration on InfinityFree
+        if: ${{ secrets.DEPLOY_TOKEN != '' }}
+        run: |
+          RESPONSE=$(curl -sS -w "\nHTTP_STATUS:%{http_code}" -X POST "https://dondong.page.gd/api/deploy/migrate" \
+            -H "X-Deploy-Token: ${{ secrets.DEPLOY_TOKEN }}" \
+            -H "Accept: application/json")
+          echo "$RESPONSE"
+          STATUS=$(echo "$RESPONSE" | tail -n1 | cut -d: -f2)
+          if [ "$STATUS" != "200" ]; then
+            echo "Auto migration failed with HTTP $STATUS"
+            exit 1
+          fi
